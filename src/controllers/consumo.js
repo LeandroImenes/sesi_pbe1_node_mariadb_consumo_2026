@@ -1,3 +1,4 @@
+const connection = require('../db')
 const con = require('../db')
 
 const cadastrar = (req, res) => {
@@ -90,10 +91,36 @@ const excluir = (req, res) => {
     })
 }
 
+const resumo = (req, res) => {
+    const sql1 = 'SELECT AVG(consumoKwh) AS media FROM consumo;'
+    const sql2 = 'SELECT * FROM consumo;'
+
+    connection.query(sql1, (err, results) => {
+        if (err) {
+            console.error(err)
+            return res.status(500).json({ error: 'Erro ao calcular a média' })
+        } else {
+            const resposta = {}
+            resposta.media = results[0].media
+            
+            connection.query(sql2, (err, results) => {
+                if (err) {
+                    console.error(err)
+                    return res.status(500).json({ error: 'Erro ao buscar ocorrências' })
+                } else {
+                    resposta.eventos = results
+                    res.json(resposta)
+                }
+            })
+        }
+    })
+}
+
 module.exports = {
     cadastrar,
     listar,
     buscarPorId,
     alterar,
-    excluir
+    excluir,
+    resumo
 }

@@ -90,10 +90,28 @@ const excluir = (req, res) => {
     })
 }
 
+const login = (req, res) => {
+    const { email, senha } = req.body
+    const sql = 'SELECT id, nome, email FROM usuario WHERE email = ? AND senha = ?;'
+    con.query(sql, [email, senha], (err, results) => {
+        if (err) {
+            console.error(err)
+            res.status(500).json({ erro: 'Erro ao listar usuários' })
+        } else {
+            if (results.length == 0) {
+                res.status(404).json("Acesso negado, credenciais inválidas")
+            } else {
+                res.json(results)
+            }
+        }
+    })
+}
+
 module.exports = {
     cadastrar,
     listar,
     buscarPorId,
     alterar,
-    excluir
+    excluir,
+    login
 }
