@@ -1,5 +1,5 @@
 # Registro do Consumo de Energia
-Projeto realizado para a matéria Programação Back-End 1 do curso de Desenvolvimento de Sistemas do SENAI
+O SESI precisa de um sistema para registrar equipamentos ou locais e acompanhar o consumo energético, identificando possíveis desperdícios.
 
 ## Diagrama de classes
 <img src="docs/der_energia.png">
